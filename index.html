@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Creta 2026 🇬🇷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary-grad: linear-gradient(135deg, #0ea5e9, #2563eb);
+      --sunset-grad: linear-gradient(135deg, #ff7e5f, #feb47b);
+      --card-bg: #ffffff;
+      --card-inner: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #0b1329;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      background: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 35px rgba(0,0,0,0.5);
+    }
+
+    /* Header Hero */
+    .hero-header {
+      background: var(--primary-grad);
+      padding: 26px 20px 22px 20px;
+      color: white;
+      border-radius: 0 0 28px 28px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "🇬🇷";
+      position: absolute;
+      right: 15px;
+      bottom: 5px;
+      font-size: 5rem;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 0.82rem;
+      opacity: 0.92;
+      margin-top: 4px;
+    }
+
+    /* Day Chips Bar */
+    .day-selector-wrapper {
+      padding: 16px 0 10px 16px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .day-selector-wrapper::-webkit-scrollbar { display: none; }
+
+    .day-selector {
+      display: flex;
+      gap: 10px;
+      padding-right: 16px;
+    }
+
+    .day-pill {
+      background: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 72px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .day-pill .num {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #334155;
+    }
+
+    .day-pill .weekday {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    .day-pill.active {
+      background: var(--primary-grad);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+    }
+
+    .day-pill.active .num,
+    .day-pill.active .weekday {
+      color: white;
+    }
+
+    /* Main Content Display */
+    .content-area {
+      padding: 10px 18px 30px 18px;
+      flex-grow: 1;
+    }
+
+    .card-detail {
+      background: white;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 210px;
+      background: #0f172a;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .card-floating-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(6px);
+      color: white;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .card-body {
+      padding: 20px;
+    }
+
+    .destination-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .departure-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #1e40af;
+    }
+
+    .dinner-tag {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      padding: 5px 12px;
+      border-radius: 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .dinner-tag.out {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    .section-box {
+      margin-top: 14px;
+    }
+
+    .section-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-must { color: #0284c7; }
+    .badge-opt { color: #ea580c; }
+
+    .items-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .item-card {
+      background: var(--card-inner);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .item-card.must {
+      border-left: 4px solid #0284c7;
+      background: #f0f9ff;
+    }
+
+    .item-card.opt {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .item-icon {
+      font-size: 1rem;
+      line-height: 1.2;
+    }
+
+    .btn-maps {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: var(--sunset-grad);
+      color: white;
+      text-decoration: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 6px 18px rgba(255, 126, 95, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-maps:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <div class="hero-header">
+      <span class="hero-tag">🏝️ Vacanza 23 – 30 Agosto 2026</span>
+      <h1 class="hero-title">Creta Nord-Ovest</h1>
+      <p class="hero-sub">Almyrida Village & Waterpark</p>
+    </div>
+
+    <!-- Day Navigation Bar -->
+    <div class="day-selector-wrapper">
+      <div class="day-selector" id="dayBar"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="content-area">
+      <div id="dayCard" class="card-detail"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const itinerary = [
+      {
+        id: 0,
+        dayNum: "23",
+        weekday: "Dom",
+        dateText: "Domenica 23 Agosto",
+        title: "Arrivo a Creta & Lago di Kournas 🛶",
+        img: "img/kournas.jpg",
+        tag: "Lago di Kournas",
+        departureInfo: "Partenza dal resort per Kournas verso le 15:30 (25 min)",
+        dinnerType: "resort",
+        dinnerText: "🍽️ Cena & Serata in Resort (Almyrida Village)",
+        mapsQuery: "Lake Kournas Crete",
+        must: [
+          { icon: "🛫", text: "Volo: Partenza da Napoli ore 09:55 → Arrivo a Chania ore 13:00" },
+          { icon: "🚗", text: "Ritiro auto a noleggio con Beepit e trasferimento ad Almyrida (~35 min)" },
+          { icon: "🏨", text: "Check-in e sistemazione all'Almyrida Village & Waterpark" },
+          { icon: "🐢", text: "Pomeriggio al Lago di Kournas con giro in pedalò alla ricerca delle tartarughe" }
+        ],
+        opt: [
+          { icon: "☕", text: "Caffè o succo fresco in uno dei bar panoramici affacciati sul lago" }
+        ]
+      },
+      {
+        id: 1,
+        dayNum: "24",
+        weekday: "Lun",
+        dateText: "Lunedì 24 Agosto",
+        title: "Spiaggia di Marathi & Relax 🏖️",
+        img: "img/marathi.jpg",
+        tag: "Marathi Beach (Akrotiri)",
+        departureInfo: "Partenza dal resort ore 09:15 (dopo colazione, ~35 min)",
+        dinnerType: "resort",
+        dinnerText: "🍽️ Cena in Resort (Almyrida Village)",
+        mapsQuery: "Marathi Beach Crete",
+        must: [
+          { icon: "🥐", text: "Colazione a buffet in resort" },
+          { icon: "🌊", text: "Giornata alla Spiaggia di Marathi (acque limpide, sabbiose e riparate dal vento)" },
+          { icon: "🏊‍♂️", text: "Rientro nel pomeriggio per relax in piscina/waterpark del resort" }
+        ],
+        opt: [
+          { icon: "🏛️", text: "Breve visita al Monastero di Agia Triada Tzagaroli nella penisola di Akrotiri" },
+          { icon: "🌅", text: "Tappa aperitivo a Koukouvaya con vista sulla baia prima di cena" }
+        ]
+      },
+      {
+        id: 2,
+        dayNum: "25",
+        weekday: "Mar",
+        dateText: "Martedì 25 Agosto",
+        title: "Falassarna & Tramonto Caraibico 🌅",
+        img: "img/falassarna.jpg",
+        tag: "Falassarna Beach",
+        departureInfo: "Partenza dal resort ore 08:30 (~1h 10m per trovare ottimo parcheggio)",
+        dinnerType: "out",
+        dinnerText: "✨ 1ª CENA FUORI: Tramonto/Taverna panoramica a Falassarna o Kissamos",
+        mapsQuery: "Falassarna Beach",
+        must: [
+          { icon: "🥐", text: "Colazione in resort" },
+          { icon: "🏖️", text: "Spiaggia di Falassarna: sabbia dorata fine e mare turchese aperto" },
+          { icon: "🍹", text: "Aperitivo in spiaggia aspettando il celebre tramonto occidentale" },
+          { icon: "🍽️", text: "Cena romantica fuori in taverna tipica con vista panoramica sul golfo" }
+        ],
+        opt: [
+          { icon: "🏺", text: "Sosta al sito archeologico dell'Antica Falassarna" }
+        ]
+      },
+      {
+        id: 3,
+        dayNum: "26",
+        weekday: "Mer",
+        dateText: "Mercoledì 26 Agosto",
+        title: "Laguna di Balos & Gramvousa 🚤",
+        img: "img/balos.jpg",
+        tag: "Laguna di Balos & Gramvousa",
+        departureInfo: "Partenza dal resort ore 08:45 (Tragitto 50 min + imbarco Kissamos Port entro 10:15)",
+        dinnerType: "resort",
+        dinnerText: "🍽️ Cena in Resort (Almyrida Village)",
+        mapsQuery: "Port of Kissamos",
+        must: [
+          { icon: "🥐", text: "Colazione in resort" },
+          { icon: "⚓", text: "Ore 10:55: Partenza escursione in barca dal Porto di Kissamos (durata ~6 ore)" },
+          { icon: "🏝️", text: "Visita e bagno alla fortezza di Gramvousa e nella laguna turchese di Balos" },
+          { icon: "🚗", text: "Rientro al porto verso le 17:00 e rientro tranquillo in resort per la cena" }
+        ],
+        opt: [
+          { icon: "🏮", text: "Dopocena: passeggiata serale tra le luci del Porto Veneziano di Chania" }
+        ]
+      },
+      {
+        id: 4,
+        dayNum: "27",
+        weekday: "Gio",
+        dateText: "Giovedì 27 Agosto",
+        title: "Elafonissi (La Spiaggia Rosa) 🌺",
+        img: "img/elafonissi.jpg",
+        tag: "Elafonissi Pink Beach",
+        departureInfo: "Partenza tassativa ore 07:30 (Tragitto 1h 45m per arrivare prima dei bus turistici)",
+        dinnerType: "resort",
+        dinnerText: "🍽️ Cena in Resort (Almyrida Village)",
+        mapsQuery: "Elafonissi Beach Crete",
+        must: [
+          { icon: "☕", text: "Colazione anticipata o express in resort" },
+          { icon: "🌸", text: "Mattinata nella spettacolare spiaggia rosa e laguna di Elafonissi" },
+          { icon: "🛣️", text: "Rientro nel primo pomeriggio attraverso la scenografica gola di Topolia" }
+        ],
+        opt: [
+          { icon: "🌲", text: "Sosta alla vicina spiaggia selvaggia di Kedrodasos tra i ginepri" },
+          { icon: "⛪", text: "Sosta al Monastero di Chrisoskalitissa a picco sul mare" }
+        ]
+      },
+      {
+        id: 5,
+        dayNum: "28",
+        weekday: "Ven",
+        dateText: "Venerdì 28 Agosto",
+        title: "Resort Relax, Vamos & Chania 🏰",
+        img: "img/chania.jpg",
+        tag: "Porto Veneziano di Chania",
+        departureInfo: "Giornata in zona; uscita per la sera verso le 18:30",
+        dinnerType: "out",
+        dinnerText: "✨ 2ª CENA FUORI: Borgo tradizionale di Vamos o vicoli di Chania Vecchia",
+        mapsQuery: "Chania Old Town",
+        must: [
+          { icon: "🥐", text: "Colazione in resort" },
+          { icon: "💦", text: "Giornata di relax totale alle piscine/waterpark del resort o alla spiaggia di Kalyves" },
+          { icon: "🍷", text: "2ª Cena Fuori: atmosfera romantica a Vamos o nei vicoli fioriti di Chania" }
+        ],
+        opt: [
+          { icon: "🏺", text: "Passeggiata pomeridiana nel vicino borgo storico di Gavalochori" }
+        ]
+      },
+      {
+        id: 6,
+        dayNum: "29",
+        weekday: "Sab",
+        dateText: "Sabato 29 Agosto",
+        title: "Rethymno & Ultima Notte 🌟",
+        img: "img/rethymno.jpg",
+        tag: "Fortezza di Rethymno",
+        departureInfo: "Partenza dal resort ore 09:30 (Tragitto 40 min verso est)",
+        dinnerType: "resort",
+        dinnerText: "🍽️ Ultima Cena in Resort (Almyrida Village)",
+        mapsQuery: "Rethymno Old Town",
+        must: [
+          { icon: "🥐", text: "Colazione in resort" },
+          { icon: "🏰", text: "Visita al centro storico veneziano e alla Fortezza di Rethymno" },
+          { icon: "🛍️", text: "Shopping di souvenir locali (olio extravergine cretese, miele al timo, raki)" },
+          { icon: "🍹", text: "Ultima serata e brindisi di fine vacanza in resort" }
+        ],
+        opt: [
+          { icon: "🌊", text: "Sosta relax sulla spiaggia di Georgioupoli" }
+        ]
+      },
+      {
+        id: 7,
+        dayNum: "30",
+        weekday: "Dom",
+        dateText: "Domenica 30 Agosto",
+        title: "Rientro a Napoli ✈️",
+        img: "img/airport.jpg",
+        tag: "Aeroporto di Chania (CHQ)",
+        departureInfo: "Partenza dal resort ore 10:15 (Tragitto 35 min + riconsegna auto Beepit)",
+        dinnerType: "resort",
+        dinnerText: "🏠 Rientro a casa a Napoli per le 14:25",
+        mapsQuery: "Chania International Airport",
+        must: [
+          { icon: "🥐", text: "Colazione con calma in resort e check-out entro le 10:00" },
+          { icon: "🚗", text: "Ore 11:00: Riconsegna auto a noleggio a Beepit presso l'Aeroporto di Chania" },
+          { icon: "🛫", text: "Volo: Decollo da Chania ore 13:25 → Atterraggio a Napoli ore 14:25" }
+        ],
+        opt: [
+          { icon: "☕", text: "Ultimo caffè greco prima dei controlli di sicurezza" }
+        ]
+      }
+    ];
+
+    let currentDay = 0;
+
+    function renderDayBar() {
+      const bar = document.getElementById('dayBar');
+      bar.innerHTML = itinerary.map((item, index) => `
+        <button class="day-pill ${index === currentDay ? 'active' : ''}" onclick="selectDay(${index})">
+          <span class="num">${item.dayNum}</span>
+          <span class="weekday">${item.weekday}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderContent() {
+      const card = document.getElementById('dayCard');
+      const data = itinerary[currentDay];
+
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <img class="card-img" src="${data.img}" alt="${data.title}" loading="lazy">
+          <div class="card-floating-badge">${data.tag}</div>
+        </div>
+        <div class="card-body">
+          <div style="font-size: 0.8rem; font-weight: 700; color: #2563eb; margin-bottom: 2px;">${data.dateText}</div>
+          <h2 class="destination-title">${data.title}</h2>
+
+          <div class="departure-box">
+            <span>⏱️</span>
+            <span>${data.departureInfo}</span>
+          </div>
+
+          <div>
+            <span class="dinner-tag ${data.dinnerType === 'out' ? 'out' : ''}">
+              ${data.dinnerText}
+            </span>
+          </div>
+
+          <div class="section-box">
+            <div class="section-badge badge-must">⭐ Programma del Giorno</div>
+            <div class="items-group">
+              ${data.must.map(m => `
+                <div class="item-card must">
+                  <span class="item-icon">${m.icon}</span>
+                  <span>${m.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="section-box">
+            <div class="section-badge badge-opt">💡 Tappe Extra / Alternative</div>
+            <div class="items-group">
+              ${data.opt.map(o => `
+                <div class="item-card opt">
+                  <span class="item-icon">${o.icon}</span>
+                  <span>${o.text}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <a class="btn-maps" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.mapsQuery)}" target="_blank">
+            📍 Apri Navigatore su Google Maps
+          </a>
+        </div>
+      `;
+    }
+
+    function selectDay(index) {
+      currentDay = index;
+      renderDayBar();
+      renderContent();
+    }
+
+    renderDayBar();
+    renderContent();
+  </script>
+
+</body>
+</html>
